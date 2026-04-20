@@ -1,0 +1,32 @@
+(define dict (lambda (pairs) pairs))
+
+(define get
+  (lambda (d key)
+    (if (eq? d '())
+      (make-error)
+      (if (eq? key (car (car d)))
+        (cdr (car d))
+        (get (cdr d) key)))))
+
+(define dict?
+  (lambda (d)
+    (if (eq? d '())
+      #t
+      (if (and (pair? (car d)) (symbol? (car (car d))))
+        (and (dict? (cdr d)) #t)
+        #f))))
+
+(define make-error
+  (lambda () 'error))
+
+(define is-error?
+  (lambda (e)
+    (if (eq? e 'error)
+      #t
+      #f)))
+
+(define bind
+  (lambda (result func)
+    (if (is-error? result)
+      result
+      (func result))))
